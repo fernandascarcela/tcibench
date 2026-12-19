@@ -1,0 +1,417 @@
+{
+  "description": "Configurações das LLMs usadas na geração do TCC (resultados em artifacts/generation). Valores 'não registrado' não constam no notebook 02, no histórico do Git nem nos report.json.",
+  "protocol": {
+    "examples_per_class": 10,
+    "records_per_batch": 10,
+    "max_attempts_per_context": 10,
+    "sampling_seed": 42,
+    "generation_seed": 42,
+    "structured_output": "JSON Schema estrito (minItems = maxItems = 10, alvo const na minoritária)",
+    "prompt": "versão com o erro de digitação 'plsausible' (corrigido depois do TCC)",
+    "copies_of_test_rows": "descartadas junto com as cópias do treino (copied_train_test_records = 0 em todos os folds)"
+  },
+  "deviations": [
+    "generation_seed = 43 em Qwen 3.5 27B (predictive_maintenance) e Gemma 4 31B (sick)",
+    "Gemma 4 31B: API da NVIDIA com 8 chamadas simultâneas no Diabetes; LM Studio nos demais"
+  ],
+  "models": [
+    {
+      "name": "Gemma 4 E4B",
+      "runs": {
+        "diabetes": {
+          "folder": "artifacts/generation/diabetes/llms/google_gemma-4-e4b",
+          "model_id": "google/gemma-4-e4b",
+          "generation_seed": 42,
+          "max_concurrent_calls": 1,
+          "folds_completed": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "generated_on": "2026-10-22",
+          "output_tokens_per_call": 793,
+          "elapsed_hours": 0.4
+        },
+        "sick": {
+          "folder": "artifacts/generation/sick/llms/google_gemma-4-e4b",
+          "model_id": "google/gemma-4-e4b",
+          "generation_seed": 42,
+          "max_concurrent_calls": 1,
+          "folds_completed": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "generated_on": "2026-10-21",
+          "output_tokens_per_call": 3217,
+          "elapsed_hours": 14.9
+        },
+        "predictive_maintenance": {
+          "folder": "artifacts/generation/predictive_maintenance/llms/google_gemma-4-e4b",
+          "model_id": "google/gemma-4-e4b",
+          "generation_seed": 42,
+          "max_concurrent_calls": 1,
+          "folds_completed": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "generated_on": "2026-10-21 a 2026-10-22",
+          "output_tokens_per_call": 907,
+          "elapsed_hours": 17.2
+        }
+      },
+      "config": {
+        "server": "LM Studio (servidor local)",
+        "base_url": "http://192.168.68.124:1234/v1",
+        "max_tokens": 16384,
+        "temperature": 0.7,
+        "generation_kwargs": {
+          "extra_body": {
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            }
+          },
+          "stream": false
+        }
+      },
+      "source": "notebook 02 (MODELS['gemma-4-e4b']) + report.json"
+    },
+    {
+      "name": "Gemma 4 26B-A4B (MoE)",
+      "runs": {
+        "diabetes": {
+          "folder": "artifacts/generation/diabetes/llms/gemma-4-26b-a4b-it",
+          "model_id": "gemma-4-26b-a4b-it",
+          "generation_seed": 42,
+          "max_concurrent_calls": 1,
+          "folds_completed": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "generated_on": "2026-11-07",
+          "output_tokens_per_call": 769,
+          "elapsed_hours": 1.1
+        },
+        "sick": {
+          "folder": "artifacts/generation/sick/llms/gemma-4-26b-a4b-it",
+          "model_id": "gemma-4-26b-a4b-it",
+          "generation_seed": 42,
+          "max_concurrent_calls": 1,
+          "folds_completed": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "generated_on": "2026-11-08 a 2026-11-10",
+          "output_tokens_per_call": 2592,
+          "elapsed_hours": 45.9
+        },
+        "predictive_maintenance": {
+          "folder": "artifacts/generation/predictive_maintenance/llms/gemma-4-26b-a4b-it",
+          "model_id": "gemma-4-26b-a4b-it",
+          "generation_seed": 42,
+          "max_concurrent_calls": 1,
+          "folds_completed": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "generated_on": "2026-11-10 a 2026-11-12",
+          "output_tokens_per_call": 799,
+          "elapsed_hours": 58.1
+        }
+      },
+      "config": {
+        "server": "LM Studio (servidor local)",
+        "base_url": "http://192.168.68.124:1234/v1",
+        "max_tokens": 16384,
+        "temperature": 0.7,
+        "generation_kwargs": {}
+      },
+      "source": "notebook 02 (MODELS['gemma-4-26b-a4b-it']) + report.json"
+    },
+    {
+      "name": "Gemma 4 31B",
+      "runs": {
+        "diabetes": {
+          "folder": "artifacts/generation/diabetes/llms/google_gemma-4-31b-it",
+          "model_id": "google/gemma-4-31b-it",
+          "generation_seed": 42,
+          "max_concurrent_calls": 8,
+          "folds_completed": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "generated_on": "2026-10-14",
+          "output_tokens_per_call": 766,
+          "elapsed_hours": 0.5
+        },
+        "sick": {
+          "folder": "artifacts/generation/sick/llms/gemma-4-31b-it",
+          "model_id": "gemma-4-31b-it",
+          "generation_seed": 43,
+          "max_concurrent_calls": 1,
+          "folds_completed": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "generated_on": "2026-11-13",
+          "output_tokens_per_call": 3161,
+          "elapsed_hours": 24.0
+        },
+        "predictive_maintenance": {
+          "folder": "artifacts/generation/predictive_maintenance/llms/gemma-4-31b-it",
+          "model_id": "gemma-4-31b-it",
+          "generation_seed": 42,
+          "max_concurrent_calls": 1,
+          "folds_completed": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "generated_on": "2026-11-13 a 2026-11-14",
+          "output_tokens_per_call": 904,
+          "elapsed_hours": 17.7
+        }
+      },
+      "config_by_dataset": {
+        "diabetes": {
+          "server": "API da NVIDIA",
+          "base_url": "https://integrate.api.nvidia.com/v1",
+          "max_tokens": 16384,
+          "temperature": 0.7,
+          "generation_kwargs": {
+            "extra_body": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              }
+            },
+            "stream": false
+          }
+        },
+        "sick": {
+          "server": "LM Studio (RTX 5090, versão unsloth)",
+          "base_url": "http://10.152.73.62:1234/v1",
+          "max_tokens": 9728,
+          "temperature": 0.7,
+          "generation_kwargs": {}
+        },
+        "predictive_maintenance": {
+          "server": "LM Studio (RTX 5090, versão unsloth)",
+          "base_url": "http://10.152.73.62:1234/v1",
+          "max_tokens": 9728,
+          "temperature": 0.7,
+          "generation_kwargs": {}
+        }
+      },
+      "source": "notebook 02 (MODELS['gemma_4_31b'] e MODELS['gemma-4-31b-it']) + report.json",
+      "notes": "Endpoints diferentes entre datasets (API da NVIDIA no Diabetes, LM Studio no Sick e no AI4I); a quantização pode diferir."
+    },
+    {
+      "name": "Qwen 3.5 9B",
+      "runs": {
+        "diabetes": {
+          "folder": "artifacts/generation/diabetes/llms/qwen_qwen3.5-9b",
+          "model_id": "qwen/qwen3.5-9b",
+          "generation_seed": 42,
+          "max_concurrent_calls": 1,
+          "folds_completed": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "generated_on": "2026-10-22",
+          "output_tokens_per_call": 637,
+          "elapsed_hours": 0.2
+        },
+        "sick": {
+          "folder": "artifacts/generation/sick/llms/qwen_qwen3.5-9b",
+          "model_id": "qwen/qwen3.5-9b",
+          "generation_seed": 42,
+          "max_concurrent_calls": 1,
+          "folds_completed": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "generated_on": "2026-10-22",
+          "output_tokens_per_call": 3152,
+          "elapsed_hours": 7.6
+        },
+        "predictive_maintenance": {
+          "folder": "artifacts/generation/predictive_maintenance/llms/qwen_qwen3.5-9b",
+          "model_id": "qwen/qwen3.5-9b",
+          "generation_seed": 42,
+          "max_concurrent_calls": 1,
+          "folds_completed": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "generated_on": "2026-10-22 a 2026-10-23",
+          "output_tokens_per_call": 876,
+          "elapsed_hours": 8.9
+        }
+      },
+      "config": {
+        "server": "não registrado",
+        "base_url": "não registrado",
+        "max_tokens": "não registrado",
+        "temperature": "não registrado",
+        "generation_kwargs": "não registrado"
+      },
+      "source": "report.json (a configuração não está no notebook 02 nem no histórico do Git)"
+    },
+    {
+      "name": "Qwen 3.5 27B",
+      "runs": {
+        "diabetes": {
+          "folder": "artifacts/generation/diabetes/llms/qwen_qwen3.5-27b",
+          "model_id": "qwen/qwen3.5-27b",
+          "generation_seed": 42,
+          "max_concurrent_calls": 1,
+          "folds_completed": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "generated_on": "2026-10-19",
+          "output_tokens_per_call": 813,
+          "elapsed_hours": 0.6
+        },
+        "sick": {
+          "folder": "artifacts/generation/sick/llms/qwen_qwen3.5-27b",
+          "model_id": "qwen/qwen3.5-27b",
+          "generation_seed": 42,
+          "max_concurrent_calls": 1,
+          "folds_completed": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "generated_on": "2026-10-18 a 2026-10-19",
+          "output_tokens_per_call": 3265,
+          "elapsed_hours": 21.0
+        },
+        "predictive_maintenance": {
+          "folder": "artifacts/generation/predictive_maintenance/llms/qwen_qwen3.5-27b",
+          "model_id": "qwen/qwen3.5-27b",
+          "generation_seed": 43,
+          "max_concurrent_calls": 1,
+          "folds_completed": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "generated_on": "2026-11-07 a 2026-11-08",
+          "output_tokens_per_call": 938,
+          "elapsed_hours": 47.1
+        }
+      },
+      "config": {
+        "server": "não registrado",
+        "base_url": "não registrado",
+        "max_tokens": "não registrado",
+        "temperature": "não registrado",
+        "generation_kwargs": "não registrado"
+      },
+      "source": "report.json (a configuração não está no notebook 02 nem no histórico do Git)"
+    },
+    {
+      "name": "Qwen 3.5 35B-A3B (MoE)",
+      "runs": {
+        "diabetes": {
+          "folder": "artifacts/generation/diabetes/llms/qwen_qwen3.5-35b-a3b",
+          "model_id": "qwen/qwen3.5-35b-a3b",
+          "generation_seed": 42,
+          "max_concurrent_calls": 1,
+          "folds_completed": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "generated_on": "2026-10-19",
+          "output_tokens_per_call": 5412,
+          "elapsed_hours": 3.0
+        },
+        "sick": {
+          "folder": "artifacts/generation/sick/llms/qwen_qwen3.5-35b-a3b",
+          "model_id": "qwen/qwen3.5-35b-a3b",
+          "generation_seed": 42,
+          "max_concurrent_calls": 1,
+          "folds_completed": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "generated_on": "2026-10-19",
+          "output_tokens_per_call": 3258,
+          "elapsed_hours": 19.1
+        },
+        "predictive_maintenance": {
+          "folder": "artifacts/generation/predictive_maintenance/llms/qwen_qwen3.5-35b-a3b",
+          "model_id": "qwen/qwen3.5-35b-a3b",
+          "generation_seed": 42,
+          "max_concurrent_calls": 1,
+          "folds_completed": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "generated_on": "2026-10-19",
+          "output_tokens_per_call": 915,
+          "elapsed_hours": 20.3
+        }
+      },
+      "config": {
+        "server": "não registrado",
+        "base_url": "não registrado",
+        "max_tokens": "não registrado",
+        "temperature": "não registrado",
+        "generation_kwargs": "não registrado"
+      },
+      "source": "report.json (a configuração não está no notebook 02 nem no histórico do Git)",
+      "notes": "Gerada por Lucas Moreira Gomes em outra máquina (commits de 18/10). No Diabetes gastou ~5.400 tokens de saída por chamada, contra ~800 dos demais modelos: provável thinking ligado nesse dataset."
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+# Ignora tudo na raiz do projeto...
+/*
+
+# ...exceto estes:
+!/data/
+!/src/
+!/requirements*.txt
+!/notebooks/
+!/.gitignore
+
+# Mesmo dentro das pastas permitidas, ignora:
+__pycache__/
+*.pyc
+.env
+.ipynb_checkpoints/
+data/raw/.scikit_learn_data/
