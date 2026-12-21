@@ -48,9 +48,7 @@
     "target_column": "Class",
     "description": "Thyroid disease records used to classify patients as sick or negative.",
     "source_url": "https://www.openml.org/d/38",
-    "columns_to_drop": [
-      "TBG"
-    ],
+    "columns_to_drop": ["TBG"],
     "columns": {
       "age": {
         "type": "numeric",
@@ -209,6 +207,146 @@
         "type": "categorical",
         "description": "Machine failure (0: no failure; 1: failure)."
       }
+    }
+  },
+  "wilt": {
+    "display_name": "Wilt",
+    "target_column": "class",
+    "description": "Image segments from a QuickBird satellite image of a forested area in Japan, used to classify segments as diseased pine and oak trees or other land cover.",
+    "source_url": "https://archive.ics.uci.edu/dataset/285/wilt",
+    "columns_to_drop": [],
+    "columns": {
+      "GLCM_pan": {
+        "type": "numeric",
+        "description": "GLCM mean texture of the segment in the panchromatic band."
+      },
+      "Mean_Green": {
+        "type": "numeric",
+        "description": "Mean green value of the segment."
+      },
+      "Mean_Red": {
+        "type": "numeric",
+        "description": "Mean red value of the segment."
+      },
+      "Mean_NIR": {
+        "type": "numeric",
+        "description": "Mean near-infrared value of the segment."
+      },
+      "SD_pan": {
+        "type": "numeric",
+        "description": "Standard deviation of the segment in the panchromatic band."
+      },
+      "class": {
+        "type": "categorical",
+        "description": "Binary target: w = diseased trees, n = all other land cover."
+      }
+    }
+  },
+  "pc1": {
+    "display_name": "PC1 (NASA)",
+    "target_column": "defects",
+    "description": "Static code metrics of C functions from NASA flight software for an earth-orbiting satellite, used to classify modules as having reported defects or not.",
+    "source_url": "https://www.openml.org/d/1068",
+    "columns_to_drop": [],
+    "columns": {
+      "loc": {"type": "numeric", "description": "McCabe's line count of code."},
+      "v(g)": {"type": "numeric", "description": "McCabe cyclomatic complexity."},
+      "ev(g)": {"type": "numeric", "description": "McCabe essential complexity."},
+      "iv(G)": {"type": "numeric", "description": "McCabe design complexity."},
+      "N": {"type": "numeric", "description": "Halstead total operators plus operands."},
+      "V": {"type": "numeric", "description": "Halstead volume."},
+      "L": {"type": "numeric", "description": "Halstead program length."},
+      "D": {"type": "numeric", "description": "Halstead difficulty."},
+      "I": {"type": "numeric", "description": "Halstead intelligence."},
+      "E": {"type": "numeric", "description": "Halstead effort."},
+      "B": {"type": "numeric", "description": "Halstead error estimate."},
+      "T": {"type": "numeric", "description": "Halstead time estimator."},
+      "lOCode": {"type": "numeric", "description": "Halstead line count."},
+      "lOComment": {"type": "numeric", "description": "Count of lines of comments."},
+      "locCodeAndComment": {"type": "numeric", "description": "Count of lines with both code and comments."},
+      "lOBlank": {"type": "numeric", "description": "Count of blank lines."},
+      "uniq_Op": {"type": "numeric", "description": "Number of unique operators."},
+      "uniq_Opnd": {"type": "numeric", "description": "Number of unique operands."},
+      "total_Op": {"type": "numeric", "description": "Total occurrences of operators."},
+      "total_Opnd": {"type": "numeric", "description": "Total occurrences of operands."},
+      "branchCount": {"type": "numeric", "description": "Branch count of the flow graph."},
+      "defects": {"type": "categorical", "description": "Binary target: true = module has one or more reported defects, false = no reported defects."}
+    }
+  },
+  "german_credit": {
+    "display_name": "German Credit",
+    "target_column": "class",
+    "description": "Loan applicants from a German bank, described by financial and personal attributes, used to classify applicants as good or bad credit risks. Monetary values are in Deutsche Mark (DM).",
+    "source_url": "https://www.openml.org/d/31",
+    "columns_to_drop": [],
+    "columns": {
+      "checking_status": {"type": "categorical", "description": "Status of the existing checking account, in DM."},
+      "duration": {"type": "numeric", "description": "Duration of the credit in months."},
+      "credit_history": {"type": "categorical", "description": "Credit history of the applicant."},
+      "purpose": {"type": "categorical", "description": "Purpose of the credit."},
+      "credit_amount": {"type": "numeric", "description": "Credit amount in DM."},
+      "savings_status": {"type": "categorical", "description": "Savings account or bonds balance, in DM."},
+      "employment": {"type": "categorical", "description": "Present employment duration, in years."},
+      "installment_commitment": {"type": "numeric", "description": "Installment rate in percentage of disposable income."},
+      "personal_status": {"type": "categorical", "description": "Personal status and sex."},
+      "other_parties": {"type": "categorical", "description": "Other debtors or guarantors."},
+      "residence_since": {"type": "numeric", "description": "Present residence since (years)."},
+      "property_magnitude": {"type": "categorical", "description": "Most valuable property owned."},
+      "age": {"type": "numeric", "description": "Age in years."},
+      "other_payment_plans": {"type": "categorical", "description": "Other installment plans."},
+      "housing": {"type": "categorical", "description": "Housing situation."},
+      "existing_credits": {"type": "numeric", "description": "Number of existing credits at this bank."},
+      "job": {"type": "categorical", "description": "Job category."},
+      "num_dependents": {"type": "numeric", "description": "Number of people the applicant is liable to provide maintenance for."},
+      "own_telephone": {"type": "categorical", "description": "Whether a telephone is registered under the customer's name."},
+      "foreign_worker": {"type": "categorical", "description": "Whether the applicant is a foreign worker."},
+      "class": {"type": "categorical", "description": "Binary target: good = good credit risk, bad = bad credit risk."}
+    }
+  },
+  "satellite": {
+    "display_name": "Satellite",
+    "target_column": "Target",
+    "description": "Multi-spectral values of 3x3 pixel neighbourhoods in a Landsat satellite image, with four spectral bands per pixel (green, red and two near-infrared), used to classify the soil type of the central pixel as normal or anomaly.",
+    "source_url": "https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/OPQMVF",
+    "columns_to_drop": [],
+    "columns": {
+      "top_left_green": {"type": "numeric", "description": "Top left pixel of the 3x3 neighbourhood, green band (0-255)."},
+      "top_left_red": {"type": "numeric", "description": "Top left pixel of the 3x3 neighbourhood, red band (0-255)."},
+      "top_left_nir1": {"type": "numeric", "description": "Top left pixel of the 3x3 neighbourhood, first near-infrared band (0-255)."},
+      "top_left_nir2": {"type": "numeric", "description": "Top left pixel of the 3x3 neighbourhood, second near-infrared band (0-255)."},
+      "top_middle_green": {"type": "numeric", "description": "Top middle pixel of the 3x3 neighbourhood, green band (0-255)."},
+      "top_middle_red": {"type": "numeric", "description": "Top middle pixel of the 3x3 neighbourhood, red band (0-255)."},
+      "top_middle_nir1": {"type": "numeric", "description": "Top middle pixel of the 3x3 neighbourhood, first near-infrared band (0-255)."},
+      "top_middle_nir2": {"type": "numeric", "description": "Top middle pixel of the 3x3 neighbourhood, second near-infrared band (0-255)."},
+      "top_right_green": {"type": "numeric", "description": "Top right pixel of the 3x3 neighbourhood, green band (0-255)."},
+      "top_right_red": {"type": "numeric", "description": "Top right pixel of the 3x3 neighbourhood, red band (0-255)."},
+      "top_right_nir1": {"type": "numeric", "description": "Top right pixel of the 3x3 neighbourhood, first near-infrared band (0-255)."},
+      "top_right_nir2": {"type": "numeric", "description": "Top right pixel of the 3x3 neighbourhood, second near-infrared band (0-255)."},
+      "middle_left_green": {"type": "numeric", "description": "Middle left pixel of the 3x3 neighbourhood, green band (0-255)."},
+      "middle_left_red": {"type": "numeric", "description": "Middle left pixel of the 3x3 neighbourhood, red band (0-255)."},
+      "middle_left_nir1": {"type": "numeric", "description": "Middle left pixel of the 3x3 neighbourhood, first near-infrared band (0-255)."},
+      "middle_left_nir2": {"type": "numeric", "description": "Middle left pixel of the 3x3 neighbourhood, second near-infrared band (0-255)."},
+      "center_green": {"type": "numeric", "description": "Center pixel of the 3x3 neighbourhood, green band (0-255)."},
+      "center_red": {"type": "numeric", "description": "Center pixel of the 3x3 neighbourhood, red band (0-255)."},
+      "center_nir1": {"type": "numeric", "description": "Center pixel of the 3x3 neighbourhood, first near-infrared band (0-255)."},
+      "center_nir2": {"type": "numeric", "description": "Center pixel of the 3x3 neighbourhood, second near-infrared band (0-255)."},
+      "middle_right_green": {"type": "numeric", "description": "Middle right pixel of the 3x3 neighbourhood, green band (0-255)."},
+      "middle_right_red": {"type": "numeric", "description": "Middle right pixel of the 3x3 neighbourhood, red band (0-255)."},
+      "middle_right_nir1": {"type": "numeric", "description": "Middle right pixel of the 3x3 neighbourhood, first near-infrared band (0-255)."},
+      "middle_right_nir2": {"type": "numeric", "description": "Middle right pixel of the 3x3 neighbourhood, second near-infrared band (0-255)."},
+      "bottom_left_green": {"type": "numeric", "description": "Bottom left pixel of the 3x3 neighbourhood, green band (0-255)."},
+      "bottom_left_red": {"type": "numeric", "description": "Bottom left pixel of the 3x3 neighbourhood, red band (0-255)."},
+      "bottom_left_nir1": {"type": "numeric", "description": "Bottom left pixel of the 3x3 neighbourhood, first near-infrared band (0-255)."},
+      "bottom_left_nir2": {"type": "numeric", "description": "Bottom left pixel of the 3x3 neighbourhood, second near-infrared band (0-255)."},
+      "bottom_middle_green": {"type": "numeric", "description": "Bottom middle pixel of the 3x3 neighbourhood, green band (0-255)."},
+      "bottom_middle_red": {"type": "numeric", "description": "Bottom middle pixel of the 3x3 neighbourhood, red band (0-255)."},
+      "bottom_middle_nir1": {"type": "numeric", "description": "Bottom middle pixel of the 3x3 neighbourhood, first near-infrared band (0-255)."},
+      "bottom_middle_nir2": {"type": "numeric", "description": "Bottom middle pixel of the 3x3 neighbourhood, second near-infrared band (0-255)."},
+      "bottom_right_green": {"type": "numeric", "description": "Bottom right pixel of the 3x3 neighbourhood, green band (0-255)."},
+      "bottom_right_red": {"type": "numeric", "description": "Bottom right pixel of the 3x3 neighbourhood, red band (0-255)."},
+      "bottom_right_nir1": {"type": "numeric", "description": "Bottom right pixel of the 3x3 neighbourhood, first near-infrared band (0-255)."},
+      "bottom_right_nir2": {"type": "numeric", "description": "Bottom right pixel of the 3x3 neighbourhood, second near-infrared band (0-255)."},
+      "Target": {"type": "categorical", "description": "Binary target: o = anomaly (cotton crop or soil with vegetation stubble), n = normal (red, grey, damp grey or very damp grey soil)."}
     }
   }
 }

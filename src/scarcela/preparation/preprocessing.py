@@ -42,7 +42,7 @@ class DatasetPreprocessor:
         self.numeric_decimals = numeric_decimals
 
     def clean(self, df: pd.DataFrame) -> tuple[pd.DataFrame, dict[str, Any]]:
-        """Drop columns, rows with missing values and duplicates; round numeric columns. Returns data and stats."""
+        """Drop columns, rows with missing values, constant columns and duplicates; round numeric columns. Returns data and stats."""
 
         target = self.metadata.target_column
         if df[target].isna().all():
@@ -56,6 +56,10 @@ class DatasetPreprocessor:
         missing_mask = working.isna().any(axis=1)
         discarded_missing = working.loc[missing_mask]
         cleaned = working.loc[~missing_mask].copy()
+
+        # novo: columns left with a single value after removing missing rows carry no information
+        constant_columns = [c for c in cleaned.columns if c != target and cleaned[c].nunique(dropna=False) <= 1]
+        cleaned = cleaned.drop(columns=constant_columns)
 
         numeric_columns = [c for c in self.metadata.numeric_columns if c in cleaned.columns]
         if numeric_columns:
@@ -72,6 +76,7 @@ class DatasetPreprocessor:
             "cleaned_rows": len(cleaned),
             "dropped_columns": columns_to_drop,
             "all_missing_columns": all_missing_columns,
+            "constant_columns_after_cleaning": constant_columns,  # novo
             "missing_values_before_cleaning": int(missing_by_column.sum()),
             "missing_values_by_column_before_cleaning": {c: int(n) for c, n in missing_by_column.items() if n},
             "removed_missing_rows": len(discarded_missing),
